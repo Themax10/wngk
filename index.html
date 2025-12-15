@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weihnachtsgrußkarte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: #0a1f1c;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.9) contrast(1.1);
+            z-index: 1;
+        }
+
+        .greeting-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 700px;
+            background: rgba(10, 30, 25, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d4af37;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            font-size: 1.1rem;
+            color: #e8e8e8;
+            letter-spacing: 1px;
+        }
+
+        .text-input-container {
+            margin: 30px 0;
+        }
+
+        .text-input-label {
+            display: block;
+            font-size: 1.2rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .greeting-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d4af37;
+            resize: vertical;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .greeting-input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .greeting-input::placeholder {
+            color: rgba(212, 175, 55, 0.6);
+            font-style: italic;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .snow-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .control-label {
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+
+        .snow-slider {
+            width: 180px;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .snow-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #d4af37;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+
+        .snow-slider::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #d4af37;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+        }
+
+        .snow-count {
+            min-width: 40px;
+            color: #d4af37;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .instructions {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+
+        /* Schneeflocken */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1rem;
+            opacity: 0.8;
+            z-index: 3;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        /* Responsive Anpassungen */
+        @media (max-width: 768px) {
+            .container {
+                height: 600px;
+            }
+            
+            .greeting-card {
+                width: 95%;
+                padding: 25px;
+            }
+            
+            .card-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .greeting-input {
+                font-size: 1.5rem;
+                min-height: 120px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .snow-control {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                height: 500px;
+            }
+            
+            .card-header h1 {
+                font-size: 2rem;
+            }
+            
+            .greeting-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background-image"></div>
+        
+        <div class="greeting-card">
+            <div class="card-header">
+                <h1><i class="fas fa-holly-berry"></i> Frohe Weihnachten <i class="fas fa-holly-berry"></i></h1>
+                <p>Schreiben Sie Ihre persönliche Weihnachtsgrußbotschaft</p>
+            </div>
+            
+            <div class="text-input-container">
+                <label class="text-input-label" for="greeting-text">Ihre Weihnachtsbotschaft:</label>
+                <textarea id="greeting-text" class="greeting-input" placeholder="Schreiben Sie hier Ihre Weihnachtsgrüße...">Mögen diese festlichen Tage gefüllt sein mit Freude, Frieden und der Liebe Ihrer Familie. Ein gesegnetes Weihnachtsfest und alles Gute für das neue Jahr!</textarea>
+            </div>
+            
+            <div class="controls">
+                <div class="snow-control">
+                    <span class="control-label">Schneeflocken:</span>
+                    <input type="range" min="0" max="150" value="75" class="snow-slider" id="snow-slider">
+                    <span class="snow-count" id="snow-count">75</span>
+                </div>
+                
+                <p class="instructions">Passen Sie den Regler an, um die Anzahl der Schneeflocken zu ändern</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Weihnachtsgrußkarte © 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // Schneeflocken-Array
+        let snowflakes = [];
+        let snowflakeCount = 75;
+        
+        // DOM-Elemente
+        const snowSlider = document.getElementById('snow-slider');
+        const snowCount = document.getElementById('snow-count');
+        const greetingInput = document.getElementById('greeting-text');
+        
+        // Schneeflocken erstellen
+        function createSnowflakes(count) {
+            // Vorhandene Schneeflocken entfernen
+            snowflakes.forEach(flake => {
+                if (flake.element && flake.element.parentNode) {
+                    flake.element.parentNode.removeChild(flake.element);
+                }
+            });
+            
+            snowflakes = [];
+            
+            // Neue Schneeflocken erstellen
+            for (let i = 0; i < count; i++) {
+                createSnowflake(i);
+            }
+        }
+        
+        function createSnowflake(id) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            // Zufällige Schneeflocken-Symbole (ohne Emojis)
+            const snowflakeSymbols = ['❄', '❅', '❆', '*', '+'];
+            const symbol = snowflakeSymbols[Math.floor(Math.random() * snowflakeSymbols.length)];
+            snowflake.textContent = symbol;
+            
+            // Zufällige Position und Größe
+            const size = Math.random() * 20 + 10;
+            const startPosition = Math.random() * 100;
+            const fallDuration = Math.random() * 10 + 10;
+            const swayAmplitude = Math.random() * 50 + 20;
+            const opacity = Math.random() * 0.7 + 0.3;
+            
+            snowflake.style.left = `${startPosition}%`;
+            snowflake.style.fontSize = `${size}px`;
+            snowflake.style.opacity = opacity;
+            snowflake.style.animation = `fall ${fallDuration}s linear infinite, sway ${swallAmplitude}s ease-in-out infinite alternate`;
+            
+            // Eigene Keyframe Animationen für Fallen und Schwenken
+            addSnowflakeAnimations(fallDuration, swayAmplitude);
+            
+            document.querySelector('.container').appendChild(snowflake);
+            
+            // Schneeflocken-Daten speichern
+            snowflakes.push({
+                id: id,
+                element: snowflake,
+                startPosition: startPosition,
+                fallDuration: fallDuration,
+                swayAmplitude: swayAmplitude
+            });
+        }
+        
+        // Animationen für Schneeflocken hinzufügen
+        function addSnowflakeAnimations(fallDuration, swayAmplitude) {
+            // Prüfen, ob die Animation bereits existiert
+            const animationName = `fall-sway-${Math.round(fallDuration)}-${Math.round(swayAmplitude)}`;
+            
+            if (!document.getElementById(animationName)) {
+                const style = document.createElement('style');
+                style.id = animationName;
+                
+                // Fall-Animation
+                style.innerHTML = `
+                    @keyframes fall {
+                        0% {
+                            top: -10px;
+                            transform: translateX(0) rotate(0deg);
+                        }
+                        100% {
+                            top: 100%;
+                            transform: translateX(${swayAmplitude}px) rotate(360deg);
+                        }
+                    }
+                    
+                    @keyframes sway {
+                        0% {
+                            transform: translateX(0);
+                        }
+                        100% {
+                            transform: translateX(${swayAmplitude}px);
+                        }
+                    }
+                `;
+                
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Schneeflocken-Update-Funktion
+        function updateSnowflakes() {
+            // Schneeflocken zufällig bewegen
+            snowflakes.forEach(flake => {
+                // Zufällige horizontale Bewegung
+                const currentLeft = parseFloat(flake.element.style.left);
+                const swayDirection = Math.sin(Date.now() / 1000 + flake.id) * 0.5;
+                flake.element.style.left = `${currentLeft + swayDirection}%`;
+                
+                // Zurücksetzen, wenn Schneeflocke den Boden erreicht hat
+                const currentTop = parseFloat(flake.element.style.top || -10);
+                if (currentTop > 100) {
+                    flake.element.style.top = '-10px';
+                    flake.element.style.left = `${Math.random() * 100}%`;
+                }
+            });
+            
+            requestAnimationFrame(updateSnowflakes);
+        }
+        
+        // Event Listener für den Schneeflocken-Regler
+        snowSlider.addEventListener('input', function() {
+            snowflakeCount = parseInt(this.value);
+            snowCount.textContent = snowflakeCount;
+            createSnowflakes(snowflakeCount);
+        });
+        
+        // Event Listener für das Textfeld (goldene Schriftart)
+        greetingInput.addEventListener('input', function() {
+            // Textfarbe je nach Inhalt anpassen
+            if (this.value.trim() === '') {
+                this.style.color = '#d4af37';
+            } else {
+                this.style.color = '#d4af37';
+            }
+        });
+        
+        // Schriftart für den Text vorbereiten
+        greetingInput.style.fontFamily = "'Dancing Script', cursive";
+        
+        // Initialisierung
+        function init() {
+            createSnowflakes(snowflakeCount);
+            updateSnowflakes();
+            
+            // Stelle sicher, dass der Text goldfarben ist
+            greetingInput.style.color = '#d4af37';
+        }
+        
+        // Start der Anwendung
+        window.onload = init;
+    </script>
+</body>
+</html>
